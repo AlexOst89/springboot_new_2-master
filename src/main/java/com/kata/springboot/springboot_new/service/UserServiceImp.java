@@ -12,8 +12,12 @@ import java.util.Optional;
 @Service
 public class UserServiceImp implements UserService {
 
+   private final UserRepository userRepository;
+
    @Autowired
-   private UserRepository userRepository;
+   public UserServiceImp(UserRepository userRepository) {
+      this.userRepository = userRepository;
+   }
 
    @Override
    public List<User> getAllUsers() {
